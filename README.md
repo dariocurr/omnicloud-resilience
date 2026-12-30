@@ -44,5 +44,6 @@ drawn from the two readmes and the code, not from measurements:
 ```text
 terraform/   terraform implementation
 pulumi/      pulumi implementation
-.github/     one workflow per implementation, each filtered to its own directory
+.github/     one workflow per implementation, each filtered to its own directory;
+             automerge merges green owner and Dependabot PRs
 ```

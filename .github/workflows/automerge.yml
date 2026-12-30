@@ -96,5 +96,19 @@ jobs:
 
           # A merge with this token does not start the push workflows. Start both on the merged code:
           # the pull request may have been checked against an older base.
-          gh workflow run pulumi.yml --repo "$GITHUB_REPOSITORY" --ref "$BASE"
-          gh workflow run terraform.yml --repo "$GITHUB_REPOSITORY" --ref "$BASE"
+          failed=0
+          for workflow in pulumi.yml terraform.yml; do
+            started=false
+            for attempt in 1 2 3; do
+              if gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref "$BASE"; then
+                started=true
+                break
+              fi
+              sleep $((attempt * 10))
+            done
+            if [ "$started" = false ]; then
+              echo "::error::Pull request $number is merged, but $workflow did not start on $BASE: start it by hand"
+              failed=1
+            fi
+          done
+          exit "$failed"
