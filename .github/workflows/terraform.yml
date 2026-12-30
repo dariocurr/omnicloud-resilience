@@ -9,11 +9,9 @@ on:
     paths:
       - "terraform/**"
       - ".github/workflows/terraform.yml"
+  # Not filtered by path: a pull request that starts no check would never merge by itself.
   pull_request:
     branches: [main]
-    paths:
-      - "terraform/**"
-      - ".github/workflows/terraform.yml"
   workflow_dispatch:
 
 jobs:
